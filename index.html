@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="./script.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>FloraDesk</title>
+</head>
+<body>
+
+    <header class="flex w-full justify-between bg-green-600 ">
+       
+        <img src="img/Logo.png" alt="FloraDesk" class="block h-auto w-32 md:w-40">
+              
+
+    </header>
+ 
+    <main class="bg-green-100 w-full" >
+        <div class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <h1 class=" pl-2 text-green-800 p-2 text-xl font-bold flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">Tableau de bord</h1>
+        <button id="ajoutButton" class="bg-green-500 rounded-xl text-white font-bold w-full px-4 py-2 text-base sm:w-auto sm:text-lg hover:bg-green-800 transition-transform duration-150 active:scale-95">+ ajouter une plante</button>
+        </div>
+
+      
+       
+        <div id="bordCard" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-center gap-4 m-4">
+            <div id="refrence" class="bg-green-100 border-2 border-gray-500 rounded-lg text-green-900 text-xl font-bold flex items-center flex-wrap gap-2 text-base lg:text-xl">
+                <img src="img/Leaf Logo.png" class="h-10 w-10 shrink-0 object-contain lg:h-14 lg:w-14">
+                <h3 class="">Références</h3>
+                <div id="refrenceNum" class="pl-4">
+                </div>
+            </div>
+            <div id="stock" class="bg-green-100 border-2 border-gray-500 rounded-lg text-green-900 text-xl font-bold flex items-center flex-wrap gap-2 text-base lg:text-xl">
+                <img src="img/unités Logo.png" class="block h-auto w-16 md:w-16">
+                <h3 class="pl-4">Unités en stock</h3>
+                <div id="unitesNum" class="pl-4">
+
+                </div>
+            </div>
+            <div id="valeur" class="bg-green-100 border-2 border-gray-500 rounded-lg text-green-900 text-xl font-bold flex items-center flex-wrap gap-2 text-base lg:text-xl">
+                <img src="img/Stock logo.png" class="block h-auto w-16 md:w-16">
+                <h3 class="pl-4">Valeur du stock</h3>
+                <div id="valeurNum" class="pl-4">
+
+                </div>
+            </div>
+        </div>    
+          
+        
+
+    
+    <section id="meteo" class="m-4 space-y-4 rounded-xl bg-green-200 p-4">
+    <div class="flex flex-wrap items-center gap-3">
+    <img src="img/soleil.png" alt="" class="h-12 w-12">
+
+    <input
+      name="ville"
+      id="villeSearsh"
+      aria-label="Rechercher une ville"
+      placeholder="Rechercher une ville"
+      class="min-w-0 flex-1 rounded-lg border border-green-600 bg-green-100 px-4 py-2"
+    >
+
+    <span id="loading" role="status"></span>
+    <span id="ville" class="font-bold text-green-900"></span>
+  </div>
+
+  <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
+    <div id="temper" class="rounded-lg bg-green-100 p-3">
+      <p class="text-sm text-green-800">Température</p>
+      <div class="flex items-center gap-2">
+        <span id="temperature" class="font-bold"></span>
+      </div>
+    </div>
+
+    <div id="ventCard" class="rounded-lg bg-green-100 p-3">
+      <p class="text-sm text-green-800">Vent</p>
+      <div class="flex items-center gap-2">
+        <span id="vent" class="font-bold"></span>
+        <img src="img/wind.png" alt="" class="h-6 w-6">
+      </div>
+    </div>
+
+    <div class="rounded-lg bg-green-100 p-3">
+      <p class="text-sm text-green-800">Humidité</p>
+      <div class="flex items-center gap-2">
+        <span id="humidity" class="font-bold"></span>
+        <img src="img/drop.png" alt="" class="h-6 w-6">
+      </div>
+    </div>
+
+    <div id="altitudeCard" class="rounded-lg bg-green-100 p-3">
+      <p class="text-sm text-green-800">Altitude</p>
+      <span id="altitude" class="font-bold"></span>
+    </div>
+  </div>
+
+
+</section>
+
+         </section>
+
+        <section class="m-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4 lg:items-center">
+         <h3 class="text-green-800 p-2 text-xl font-bold">Inventaire des plantes</h3>
+         <input type="search" id="searshBar" placeholder="Nom commun ou scientifique" class="w-full min-w-0 rounded-lg border border-green-600 bg-green-100 px-4 py-3 outline-none focus:border-rose-500">
+         <select id="categories" class="w-full min-w-0 rounded-lg border border-green-600 bg-green-100 px-4 py-3 outline-none focus:border-rose-500">
+            <option value="">Toutes les catégories</option>
+            <option value="Aromatique">Aromatique</option>
+            <option value="Plante d'intérieur">Plante d'intérieur</option>
+            <option value="Arbre fruitier">Arbre fruitier</option>
+            <option value="Succulente">Succulente</option>
+            <option value="Plante ornementale">Plante ornementale</option>
+         </select>
+
+         <select  id="sourt" class="w-full min-w-0 rounded-lg border border-green-600 bg-green-100 px-4 py-3 outline-none focus:border-rose-500">
+            <option value="az">Nom (A-Z)</option>
+            <option value="za">Nom (Z-A)</option>
+            <option value="prixCroissant">prix (croissant)</option>
+            <option value="prixDecroissant">prix (décroissant)</option>
+         </select>
+        </section>
+    <div class="flex">
+        <section
+         id="cardsContainer"
+         class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-4 w-full min-w-0 flex-1">
+        </section>
+
+    
+
+
+     <aside class="hidden rounded-2xl border border-zinc-800 bg-green-900 p-3 sm:p-5 mt-4 h-[calc(100dvh-6rem)] overflow-y-auto w-full lg:order-last lg:sticky lg:top-20 lg:w-72 lg:shrink-0 lg:self-start lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto">
+        <h2 id="formTitle" class="mb-5 border-l-[6px] border-sky-600 pl-4 text-2xl font-bold">Modifie un plant</h2>
+
+        <form id="plantForm"><fieldset id="plantFields"><table class="w-full table-fixed" id="admintabel">
+          <tr class="p-4">
+            <td>
+            <h3 class="text-white text-xl font-bold"> Plant Name</h3>
+            <input id="plantName" required type="text" placeholder="plantName" class="w-full rounded-lg border border-zinc-500 bg-green-600 px-3 py-2 text-white placeholder:text-zinc-400 outline-none focus:border-rose-500">
+            </td>
+          </tr>
+
+           <tr class="p-4">
+            <td>
+            <h3 class="text-white text-xl font-bold">Scientific Name</h3>
+            <input id="scientificName"  required type="text" placeholder="eplantCategory" class="w-full rounded-lg border border-zinc-500 bg-green-600 px-3 py-2 text-white placeholder:text-zinc-400 outline-none focus:border-rose-500">
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+            <h3 class="text-white text-xl font-bold">Plants Category</h3>
+             <select id="plantCategory" required class="w-full rounded-lg border border-zinc-500 bg-[#202226] px-3 py-2 text-white placeholder:text-zinc-400 outline-none focus:border-rose-500">
+            <option value="">Toutes les catégories</option>
+            <option value="Aromatique">Aromatique</option>
+            <option value="Plante d'intérieur">Plante d'intérieur</option>
+            <option value="Arbre fruitier">Arbre fruitier</option>
+            <option value="Succulente">Succulente</option>
+            <option value="Plante ornementale">Plante ornementale</option>
+            </select>
+            </td>
+          </tr>
+
+
+           <tr>
+            <td>
+            <h3 class="text-white text-xl font-bold">exposition</h3>
+            <input id="plantExposition" required type="text"  placeholder="plantExposition" class="w-full rounded-lg border border-zinc-500 bg-[#202226] px-3 py-2 text-white placeholder:text-zinc-400 outline-none focus:border-rose-500">
+            </td>
+          </tr>
+
+            <td>
+            <h3 class="text-white text-xl font-bold">watering</h3>
+            <input id="plantWatering" required type="text"  placeholder="plantWatering" class="w-full rounded-lg border border-zinc-500 bg-[#202226] px-3 py-2 text-white placeholder:text-zinc-400 outline-none focus:border-rose-500">
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+            <h3 class="text-white text-xl font-bold">quantity</h3>
+            <input id="plantQuantity" required type="number"  placeholder="plantQuantity" class="w-full rounded-lg border border-zinc-500 bg-[#202226] px-3 py-2 text-white placeholder:text-zinc-400 outline-none focus:border-rose-500">
+            </td>
+          </tr>
+
+
+           <tr>
+            <td>
+            <h3 class="text-white text-xl font-bold">price</h3>
+            <input id="plantPrice" required type="number"  placeholder="plantPrice" class="w-full rounded-lg border border-zinc-500 bg-[#202226] px-3 py-2 text-white placeholder:text-zinc-400 outline-none focus:border-rose-500">
+            </td>
+          </tr>         
+
+
+
+          <tr>
+            <td>
+          <h3 class="text-white text-xl font-bold">URL de l'image</h3>
+            <img id="preview" hidden class="w-20" alt="Aperçu">
+            <input id="plantImage" required type="url" pattern="https?://.+" placeholder="plantImage" class="w-full rounded-lg border border-zinc-500 bg-[#202226] px-3 py-2 text-white placeholder:text-zinc-400 outline-none focus:border-rose-500">
+           </td>
+          </tr>
+
+          
+
+          <tr >
+            <td class="justify-between  flex">
+              <button id="ajoutModify" type="submit" class="bg-sky-600 p-2 text-xl font-bold rounded-xl  hover:bg-red-800 transition-transform duration-150 active:scale-95">Ajouter</button><br>
+              <button id="anuler" type="button" class="bg-gray-600 p-2 text-xl font-bold rounded-xl  hover:bg-gray-800 transition-transform duration-150 active:scale-95">Annuler</button>
+
+            </td>
+          </tr>
+
+        </table>
+        </fieldset>
+        </form>
+     </aside>
+    </div>
+
+  <dialog id="ajoutPopup" class="m-auto w-11/12 max-w-sm max-h-[90dvh] overflow-y-auto rounded-xl p-5 backdrop:bg-black/50">
+  <h2 class="mb-4 text-xl font-bold">Ajouter une plante</h2>
+
+  <form id="ajoutForm" class="grid gap-3">
+    <input name="name" placeholder="Nom de la plante" required>
+    <input name="scientificName" placeholder="Nom scientifique" required>
+
+    <select name="category" required>
+      <option value="">Choisir une catégorie</option>
+      <option>Aromatique</option>
+      <option>Plante d'intérieur</option>
+      <option>Plante d'extérieur</option>
+      <option>Arbre fruitier</option>
+      <option>Succulente</option>
+      <option>Plante ornementale</option>
+    </select>
+
+    <input name="exposition" placeholder="Exposition" required>
+    <input name="watering" placeholder="Arrosage" required>
+    <input name="quantity" type="number" min="0" placeholder="Quantité" required>
+    <input name="price" type="number" min="0" step="0.01" placeholder="Prix" required>
+    <input name="image" type="url" placeholder="URL de l’image" >
+
+    <div class="flex justify-end gap-3">
+      <button type="button" id="annulerAjout">Annuler</button>
+      <button type="submit" class="rounded bg-green-700 px-4 py-2 text-white">
+        Ajouter
+      </button>
+    </div>
+  </form>
+  </dialog>
+
+    </main>
+ 
+
+    <footer >
+
+        <p class=" text-gray-600 text-center">FloraDesk — Gestion de Pépinière & Météo Agricole</p>
+        
+
+    </footer>
+    
+</body>
+</html>
