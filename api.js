@@ -1,7 +1,7 @@
 export async function fetchFloraDesk() {
   try {
     const response = await fetch(
-      "/Data/plantes.json"
+      "./Data/plantes.json"
     );
 
     if (!response.ok) {

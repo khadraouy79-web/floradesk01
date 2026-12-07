@@ -53,6 +53,13 @@ export function plantEditor(onSave) {
         event.preventDefault();
         if(!selectedPlant) return;
 
+        const name = plantName.value.trim();
+        if (!plantNameRegex.test(name)) {
+        alert("Saisissez un nom de plante valide. Exemple : Menthe poivrée.");
+        plantName.focus();
+        return;
+        }
+
       Object.assign(selectedPlant, {
       name: plantName.value.trim(),
       scientificName: plantScientific.value.trim(),
