@@ -30,7 +30,7 @@ fetchFloraDesk()
 
 
     const card = document.createElement("article");
-    card.className = "card movie-card bg-green-300 text-white rounded-xl overflow-hidden hover:bg-green-600 transition-transform duration-300 hover:scale-105 cursor-pointer m-4 border-2 border-solid sm:grid-cols-2 lg:grid-cols-4";
+    card.className = "card  bg-green-300 text-white rounded-xl overflow-hidden hover:bg-green-600 transition-transform duration-300 hover:scale-105 cursor-pointer m-4 border-2 border-solid sm:grid-cols-2 lg:grid-cols-4";
 
     const info = document.createElement("article")
     info.className = "flex items-center justify-between gap-1 p-2 sm:grid-cols-2 lg:grid-cols-4";
@@ -40,8 +40,6 @@ fetchFloraDesk()
 
     card.classList.add("flex", "flex-col");
     info.classList.add("mt-auto");
-
-  
 
 
     const image = document.createElement("img");    
@@ -144,7 +142,6 @@ fetchFloraDesk()
     const totalMony = plants.reduce((total, plant) => {
         return total + Number(plant.price) * Number(plant.quantity);
     },0);
-
 
 
 
@@ -320,10 +317,5 @@ ajoutForm.addEventListener("submit", (event) => {
 });
    
     
-    
-
-
-    
-
 
   });    
