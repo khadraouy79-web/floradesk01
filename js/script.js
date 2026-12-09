@@ -1,5 +1,5 @@
 import { fetchFloraDesk } from "./api.js";
-import { modifyPlants, plantEditor } from "./modify.js";
+import { modifyPlants, plantEditor, plantNameRegex } from "./modify.js";
 import { savePlants, loadPlants } from "./localStorage.js";
 
 
@@ -156,55 +156,7 @@ fetchFloraDesk()
     
 
 
-    //searsh
-
-    searshBar.addEventListener("input" , () => {
-        
-    const search = searshBar.value.trim().toLowerCase();
-    const results = data.plants.filter(plant => {
-      return plant.name.toLowerCase().includes(search);
-    });
-    console.log("test")
-
-    displayPlants(results);
-      });
-
-    //select
-
-    selectCategorie.addEventListener("change" , () => {
-        const categorie = selectCategorie.value;
-        const results = plants.filter(plant => {
-            return  categorie === "" || plant.category === categorie ;
-            
-        });
-        displayPlants(results);
-    })
-
-    
-     sourt.addEventListener("change" , () => {
-        const value = sourt.value;      
-        const results = [...plants];
-            if( value === "az"){
-                results.sort((a, b) => a.name.localeCompare(b.name, "fr"));
-            }
-
-            if ( value === "za"){
-                results.sort((a, b) => b.name.localeCompare(a.name, "fr"));
-            }
-
-            if (value === "prixCroissant"){
-                 results.sort((a, b) => a.price - b.price);
-            }
-
-            if (value === "prixDecroissant"){
-                results.sort((a, b) => b.price - a.price);
-            }
-
-            displayPlants(results);
-           
-            
-        });
-        
+   
 
 
 
@@ -224,7 +176,7 @@ fetchFloraDesk()
       const categorie = selectCategorie.value;
       const order = sourt.value;
       let results = data.plants.filter(plant => {
-        return plant.name.toLowerCase().includes(search);
+        return plant.name.toLowerCase().includes(search) || plant.scientificName.toLowerCase().includes(search);
       });
 
       if (categorie !== ""){
