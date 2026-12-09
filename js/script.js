@@ -172,26 +172,18 @@ fetchFloraDesk()
         });
       }
 
-       if (order === "az" || order === "za"){
-        results.sort((a,b) => {
-          const nomA = a.name.toLowerCase();
-          const nomB = b.name.toLowerCase();
+      if (order === "az") {
+        results.sort((a, b) => a.name.localeCompare(b.name));
 
-          if (nomA < nomB)return -1;
-          if (nomA > nomB)return 1;
-          return 0;
-        });
+      } else if (order === "za") {
+       results.sort((a, b) => b.name.localeCompare(a.name));
 
-        if (order === "za"){
-          results.reverse();
-        }
+      } else if (order === "prixCroissant") {
+       results.sort((a, b) => a.price - b.price);
 
-        } else if (order === "prixCroissant") {
-          results.sort((a,b) => a.price - b.price);
-
-        } else if (order === "prixDecroissant") {
-          results.sort((a,b) => b.price - a.price);
-        }
+      } else if (order === "prixDecroissant") {
+        results.sort((a, b) => b.price - a.price);
+     }
 
         displayPlants(results);
        }
