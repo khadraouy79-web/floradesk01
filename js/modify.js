@@ -13,6 +13,7 @@ const plantPrice = document.getElementById("plantPrice");
 const plantImage = document.getElementById("plantImage");
 const form = document.getElementById("plantForm");
 const aside = form.closest("aside");
+export const plantNameRegex = /^\p{L}+(?:[ '’-]\p{L}+)*$/u;
 let selectedPlant = null;
 
 
