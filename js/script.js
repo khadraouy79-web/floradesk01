@@ -11,7 +11,6 @@ fetchFloraDesk()
   const searshBar = document.getElementById("searshBar");
   const selectCategorie = document.getElementById("categories");
   const sourt = document.getElementById("sourt")
-  const plantNameRegex =  /^\p{L}+(?:[ '’-]\p{L}+)*$/u ;
 
 
   const savedPlants = loadPlants();
@@ -119,14 +118,8 @@ fetchFloraDesk()
     )}
     displayPlants(data.plants);
 
-
-
-
    
     //totales
-
-
-
 
 
   const total = document.getElementById("refrenceNum");
@@ -147,18 +140,12 @@ fetchFloraDesk()
 
     total.textContent = plants.length;
     uniTotal.textContent =  totalStock;
-    valeurTotal.textContent = totalMony.toFixed(2);
+    valeurTotal.textContent = `${totalMony.toFixed(2)} DH`;
 
    };
     
     totalUpdates ();
     
-    
-
-
-   
-
-
 
     function refreshCards() {
       const search = searshBar.value.trim().toLowerCase();
